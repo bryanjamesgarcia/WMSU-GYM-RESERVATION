@@ -1,0 +1,371 @@
+/* =======================================================
+   WMSU Gym Reservation System
+   Modern Maroon & Gold Theme (Enhanced Palette)
+   -------------------------------------------------------
+   Primary Colors:
+   - WMSU Maroon (Main): #800000
+   - Deep Maroon (Accent): #5a0000
+   - Gold (Primary): #F4C542
+   - Deep Gold (Accent): #D4A017
+   - Light Beige (Background): #fffaf5
+   - Charcoal (Text): #1e1e1e
+   ======================================================= */
+
+:root {
+  --maroon: #800000;
+  --maroon-dark: #5a0000;
+  --gold: #f44242;
+  --gold-dark: #d4a017;
+  --light: #f1ceac;
+  --white: #ffffff;
+  --border: #e5e5e5;
+  --text: #1e1e1e;
+  --muted: #6b6b6b;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--maroon) 40%, var(--maroon-dark) 100%);
+  color: var(--gold);
+  padding: 45px 20px;
+  text-align: center;
+  border-bottom: 5px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+  margin-bottom: 8px;
+}
+
+.header p.subtle {
+  font-size: 1rem;
+  color: #d20b0b;
+  opacity: 0.95;
+}
+
+/* Container Layout */
+.container {
+  max-width: 950px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Card Sections */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  color: var(--maroon);
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+/* Text */
+p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+strong {
+  color: var(--maroon-dark);
+  font-weight: 600;
+}
+
+/* Features List */
+ul.features {
+  list-style: none;
+  margin-top: 10px;
+}
+
+ul.features li {
+  background: #fff8e1;
+  padding: 10px 14px;
+  border-left: 5px solid var(--gold-dark);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--maroon-dark);
+  font-weight: 500;
+}
+
+/* Status Badges */
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.available { background: #22c55e; }
+.status.reserved { background: #ef4444; }
+.status.maintenance { background: #9ca3af; }
+.status.closed { background: #555; }
+.status.pending { background: #f59e0b; }
+.status.approved { background: #2563eb; }
+.status.cancelled { background: #6b7280; }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--maroon-dark);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+td {
+  background: #fff;
+}
+
+tr:nth-child(even) td {
+  background: #fdf7f2;
+}
+
+/* Buttons */
+.btn {
+  background: var(--maroon);
+  color: var(--gold);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: var(--maroon-dark);
+  color: var(--gold);
+  transform: scale(1.05);
+}
+
+.btn.btn-secondary {
+  background: var(--gold);
+  color: var(--maroon-dark);
+}
+
+.btn.btn-secondary:hover {
+  background: var(--gold-dark);
+}
+
+/* Centered Elements */
+.center {
+  text-align: center;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px 10px;
+  background: var(--maroon-dark);
+  color: var(--gold);
+  font-size: 0.9rem;
+  border-top: 4px solid var(--gold);
+  margin-top: 40px;
+}
+
+/* Fade-In Animation */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  th, td {
+    font-size: 0.85rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}
+/* =======================================================
+   LOGIN PAGE DESIGN — WMSU THEME
+   ======================================================= */
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--maroon-dark) 40%, var(--maroon) 100%);
+  color: var(--text);
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 26px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+  border-top: 6px solid var(--gold);
+}
+
+.login-card h2 {
+  color: var(--maroon);
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.login-card p.error {
+  color: #e74c3c;
+  background: #ffecec;
+  border-left: 4px solid #e74c3c;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.login-form label {
+  font-weight: 600;
+  color: var(--maroon-dark);
+  font-size: 0.95rem;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-form input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(244, 197, 66, 0.3);
+  outline: none;
+}
+
+.login-card .btn {
+  width: 100%;
+  margin-top: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.login-card .btn.btn-secondary {
+  margin-top: 15px;
+}
+
+/* Optional subtle logo or header styling */
+.header.login-header {
+  text-align: center;
+  background: transparent;
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.header.login-header h1 {
+  color: var(--gold);
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+.header.login-header p {
+  color: #f1f1f1;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .login-card h2 {
+    font-size: 1.4rem;
+  }
+}
+
